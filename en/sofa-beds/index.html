@@ -580,7 +580,7 @@ html.intro .htext.on h2::after{content:"";position:absolute;top:-4px;bottom:-4px
 @keyframes hline{0%{left:0;opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
 @media (prefers-reduced-motion:reduce){html.intro .htext.on h2,html.intro .htext.on h2::after{animation:none}html.intro .htext.on h2::after{display:none}}
 </style>
-<script>try{if(!sessionStorage.getItem("kumIntro")&&document.querySelector)document.documentElement.classList.add("intro")}catch(e){}</script>
+<script>try{var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!sessionStorage.getItem("kumIntro")||(nv&&nv.type==="reload"))document.documentElement.classList.add("intro")}catch(e){}</script>
 </head>
 <body>
 
