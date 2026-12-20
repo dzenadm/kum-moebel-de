@@ -573,14 +573,13 @@ dialog[open]{animation:dlg .45s var(--ease)}
 .legal .todo{color:#e0a46c;font-weight:500}
 </style>
 <style>
-/* first homepage view only: the big heading is drawn in by a line sweeping from the left (html.intro is set in <head>) */
-html.intro .htext.on h2{position:relative;animation:hwipe .75s cubic-bezier(.7,0,.2,1) .2s both}
-html.intro .htext.on h2::after{content:"";position:absolute;top:-4px;bottom:-4px;left:0;width:3px;background:var(--oak);box-shadow:0 0 18px rgba(220,185,140,.6);animation:hline .75s cubic-bezier(.7,0,.2,1) .2s both}
+/* the big heading is drawn in by a line sweeping from the left, each time a hero slide shows */
+.htext.on h2{position:relative;animation:hwipe .75s cubic-bezier(.7,0,.2,1) .2s both}
+.htext.on h2::after{content:"";position:absolute;top:-4px;bottom:-4px;left:0;width:3px;background:var(--oak);box-shadow:0 0 18px rgba(220,185,140,.6);animation:hline .75s cubic-bezier(.7,0,.2,1) .2s both}
 @keyframes hwipe{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px -20px -10px 0)}}
 @keyframes hline{0%{left:0;opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
-@media (prefers-reduced-motion:reduce){html.intro .htext.on h2,html.intro .htext.on h2::after{animation:none}html.intro .htext.on h2::after{display:none}}
+@media (prefers-reduced-motion:reduce){.htext.on h2,.htext.on h2::after{animation:none}.htext.on h2::after{display:none}}
 </style>
-<script>try{var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!sessionStorage.getItem("kumIntro")||(nv&&nv.type==="reload"))document.documentElement.classList.add("intro")}catch(e){}</script>
 </head>
 <body>
 
@@ -887,8 +886,6 @@ if('IntersectionObserver' in window&&!RM){
 
 })();
 
-/* the heading intro plays once per visit */
-(function(){var d=document.documentElement;if(!d.classList.contains('intro'))return;if(!document.getElementById('hero')){d.classList.remove('intro');return;}try{sessionStorage.setItem('kumIntro','1');}catch(e){}setTimeout(function(){d.classList.remove('intro');},1300);})();
 </script>
 </body>
 </html>
