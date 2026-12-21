@@ -1,0 +1,8 @@
+name: List FTP folders (temporary)
+on: workflow_dispatch
+jobs:
+  ls:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for d in "" public_html/ domains/ "domains/xn--kum-mbel-r4a.de/" "domains/xn--kum-mbel-r4a.de/public_html/"; do echo "== /$d"; curl -s --ssl-reqd -k --list-only "ftp://82.198.229.171/$d" -u "u732821156:${{ secrets.FTP_PASSWORD }}" | head -40; done
