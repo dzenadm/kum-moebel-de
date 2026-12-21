@@ -15,6 +15,8 @@ jobs:
           server: 82.198.229.171
           username: u732821156
           password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
           server-dir: public_html/
           exclude: |
             **/.git*
