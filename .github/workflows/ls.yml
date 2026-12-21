@@ -1,0 +1,9 @@
+name: FTP check (temporary)
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sudo apt-get -qq install -y lftp >/dev/null 2>&1
+          lftp -u "u732821156,${{ secrets.FTP_PASSWORD }}" -e "set ftp:ssl-force true; set ssl:verify-certificate no; cd /; pwd; cls -a; cd /domains/xn--kum-mbel-r4a.de/public_html && pwd && cls; bye" 82.198.229.171
