@@ -1,9 +1,9 @@
-name: List FTP folders (temporary)
+name: Remove nested upload (temporary)
 on: workflow_dispatch
 jobs:
-  ls:
+  clean:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          for d in "../" "../../" "../domains/" "../../domains/"; do echo "== /$d"; curl -s --ssl-reqd -k --list-only --ftp-method nocwd "ftp://82.198.229.171/$d" -u "u732821156:${{ secrets.FTP_PASSWORD }}" | head -40; done
-          echo "== pwd"; curl -s --ssl-reqd -k "ftp://82.198.229.171/" -u "u732821156:${{ secrets.FTP_PASSWORD }}" -Q "PWD" -v 2>&1 | grep -E "257|PWD" | head
+          sudo apt-get -qq install -y lftp >/dev/null
+          lftp -u "u732821156,${{ secrets.FTP_PASSWORD }}" -e "set ftp:ssl-force true; set ssl:verify-certificate no; pwd; ls public_html/.ftp-deploy-sync-state.json && rm -r public_html; ls; bye" 82.198.229.171
