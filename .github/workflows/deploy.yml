@@ -1,4 +1,4 @@
-# Uploads the site to Hostinger (kum-möbel.de) on every push to main.
+# Uploads the site to Hostinger (kum-moebel.de; folder still named after kum-möbel.de) on every push to main.
 # Needs one repo secret: FTP_PASSWORD (the Hostinger FTP password).
 name: Deploy to Hostinger
 on:

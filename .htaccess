@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} !^kum-moebel\.de$ [NC]
+RewriteRule ^(.*)$ https://kum-moebel.de/$1 [R=301,L]
