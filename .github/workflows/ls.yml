@@ -1,9 +1,0 @@
-name: Clean spare folder (temporary)
-on: workflow_dispatch
-jobs:
-  clean:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          sudo apt-get -qq install -y lftp >/dev/null 2>&1
-          lftp -u "u732821156,${{ secrets.FTP_PASSWORD }}" -e "set ftp:ssl-force true; set ssl:verify-certificate no; cd /public_html; cls -a; rm -r -f assets betten ecksofas en img impressum kleiderschraenke kontakt kuechen schlafsofas sl sortiment tv-moebel ueber-uns; echo AFTER; cls -a; cd /domains/xn--kum-mbel-r4a.de/public_html; echo SITE; cls; bye" 82.198.229.171
